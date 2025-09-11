@@ -3,18 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ARSHEN | Leading Electronics Innovator & Entrepreneur</title>
-    <meta name="description" content="ARSHEN - Revolutionizing the electronics industry with innovative solutions and cutting-edge technology. Discover our global business empire.">
+    <title>ARSHEN | Leading Electronics Entrepreneur & Innovator</title>
+    <meta name="description" content="ARSEN - Visionary entrepreneur revolutionizing the electronics industry with innovative solutions and cutting-edge technology">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔌</text></svg>">
+    
+    <!-- Preload critical resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    
+    <!-- CSS & JavaScript Libraries -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
-    <script src="https://unpkg.com/feather-icons"></script>
     <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.globe.min.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
-        
         :root {
             --primary-dark: #0a0e23;
             --gold-primary: #D4AF37;
@@ -22,25 +31,17 @@
             --gold-glow: rgba(212, 175, 55, 0.5);
         }
         
-        @keyframes neon-glow {
-            0%, 100% {
-                text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px var(--gold-primary), 0 0 40px var(--gold-primary);
-            }
-            50% {
-                text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px var(--gold-primary), 0 0 20px var(--gold-primary);
-            }
-        }
-        
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-            100% { transform: translateY(0px); }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
         
         body {
             font-family: 'Montserrat', sans-serif;
             background-color: var(--primary-dark);
             color: #f0f0f0;
+            overflow-x: hidden;
             scroll-behavior: smooth;
         }
         
@@ -52,6 +53,15 @@
         .gold-text {
             color: var(--gold-primary);
             text-shadow: 0 0 8px var(--gold-glow);
+        }
+        
+        @keyframes neon-glow {
+            0%, 100% {
+                text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px var(--gold-primary), 0 0 40px var(--gold-primary);
+            }
+            50% {
+                text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px var(--gold-primary), 0 0 20px var(--gold-primary);
+            }
         }
         
         .neon-text {
@@ -145,12 +155,13 @@
             transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             background: rgba(31, 38, 72, 0.6);
             backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
         
         .service-card:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 0 20px var(--gold-primary), 0 0 40px rgba(212, 175, 55, 0.2);
+            transform: translateY(-10px);
+            box-shadow: 0 0 15px var(--gold-primary), 0 0 30px rgba(212, 175, 55, 0.3);
             border: 1px solid var(--gold-primary);
         }
         
@@ -159,104 +170,102 @@
             animation: neon-glow 2s ease-in-out infinite alternate;
         }
         
-        .floating {
-            animation: float 6s ease-in-out infinite;
-        }
-        
-        /* WhatsApp Popup Styles */
-        .whatsapp-popup {
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
             position: fixed;
-            bottom: 30px;
-            right: 30px;
-            z-index: 1000;
-            display: none;
-        }
-        
-        .whatsapp-toggle {
             width: 60px;
             height: 60px;
-            background: #25D366;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            font-size: 28px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
             box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
-            cursor: pointer;
-            transition: all 0.3s ease;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease-in-out;
+            animation: pulse 2s infinite;
         }
         
-        .whatsapp-toggle:hover {
+        .whatsapp-float:hover {
             transform: scale(1.1);
             box-shadow: 0 6px 25px rgba(37, 211, 102, 0.7);
         }
         
-        .whatsapp-form-container {
-            position: absolute;
-            bottom: 70px;
-            right: 0;
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+        
+        /* WhatsApp Popup Modal */
+        .whatsapp-modal {
+            display: none;
+            position: fixed;
+            bottom: 120px;
+            right: 40px;
             width: 320px;
-            background: rgba(31, 38, 72, 0.95);
+            background: rgba(19, 26, 42, 0.95);
             backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             border-radius: 12px;
             padding: 20px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            border: 1px solid var(--gold-primary);
-            transform-origin: bottom right;
-            transform: scale(0);
+            z-index: 99;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            transform: translateY(20px);
             opacity: 0;
             transition: all 0.3s ease;
         }
         
-        .whatsapp-form-container.active {
-            transform: scale(1);
+        .whatsapp-modal.active {
+            display: block;
+            transform: translateY(0);
             opacity: 1;
         }
         
-        .whatsapp-form-header {
+        .modal-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 15px;
             padding-bottom: 10px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
         }
         
-        .whatsapp-form-header h3 {
-            margin: 0;
-            font-size: 18px;
+        .modal-header h3 {
             color: var(--gold-primary);
+            font-size: 18px;
         }
         
-        .close-form {
+        .close-modal {
             background: none;
             border: none;
             color: #fff;
-            font-size: 20px;
             cursor: pointer;
+            font-size: 20px;
             transition: color 0.3s;
         }
         
-        .close-form:hover {
+        .close-modal:hover {
             color: var(--gold-primary);
         }
         
-        .form-group {
-            margin-bottom: 15px;
-        }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 5px;
-            font-size: 14px;
-        }
-        
-        .form-group input,
-        .form-group textarea,
-        .form-group select {
+        .whatsapp-form input,
+        .whatsapp-form textarea {
             width: 100%;
-            padding: 10px;
+            padding: 12px;
+            margin-bottom: 15px;
             border-radius: 6px;
             background: rgba(255, 255, 255, 0.1);
             border: 1px solid rgba(255, 255, 255, 0.2);
@@ -264,36 +273,62 @@
             font-family: 'Montserrat', sans-serif;
         }
         
-        .form-group input:focus,
-        .form-group textarea:focus,
-        .form-group select:focus {
+        .whatsapp-form input:focus,
+        .whatsapp-form textarea:focus {
             outline: none;
             border-color: var(--gold-primary);
-            box-shadow: 0 0 5px var(--gold-glow);
+            box-shadow: 0 0 5px rgba(212, 175, 55, 0.5);
         }
         
-        .submit-whatsapp {
+        .send-whatsapp {
             width: 100%;
             padding: 12px;
-            background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-secondary) 100%);
+            background: linear-gradient(135deg, #25d366, #128C7E);
+            color: white;
             border: none;
             border-radius: 6px;
-            color: var(--primary-dark);
-            font-weight: 600;
             cursor: pointer;
+            font-weight: 600;
             transition: all 0.3s;
         }
         
-        .submit-whatsapp:hover {
+        .send-whatsapp:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+            box-shadow: 0 5px 15px rgba(18, 140, 126, 0.4);
         }
         
-        /* Enhanced responsive design */
+        /* Enhanced animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 40px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+        
+        .fadeInUp {
+            animation-name: fadeInUp;
+            animation-duration: 0.8s;
+            animation-fill-mode: both;
+        }
+        
+        /* Improved responsive design */
         @media (max-width: 768px) {
-            .whatsapp-form-container {
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 24px;
+            }
+            
+            .whatsapp-modal {
                 width: 280px;
-                right: -20px;
+                right: 20px;
+                bottom: 90px;
             }
             
             h1 {
@@ -318,14 +353,34 @@
             left: 0;
             height: 3px;
             background: linear-gradient(90deg, var(--gold-primary), var(--gold-secondary));
-            width: 0%;
             z-index: 9999;
+            width: 0%;
             transition: width 0.4s ease;
+        }
+        
+        /* Particle background for sections */
+        .particle-bg {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .particle-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(212, 175, 55, 0.1) 2px, transparent 2px),
+                radial-gradient(circle at 75% 75%, rgba(212, 175, 55, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
         }
     </style>
 </head>
 <body class="dark-blue-bg">
-    <!-- Loading bar -->
+    <!-- Loading Bar -->
     <div class="loading-bar" id="loadingBar"></div>
 
     <!-- Hero Section with Vanta.js Background -->
@@ -333,7 +388,7 @@
         <div class="absolute inset-0 bg-gradient-to-b from-transparent via-black/70 to-black/90"></div>
         <div class="container mx-auto px-6 z-10">
             <div class="flex flex-col items-center text-center py-20" data-aos="fade-up" data-aos-duration="1000">
-                <h1 class="text-5xl md:text-7xl font-bold mb-6 glow-text gold-text tracking-wider floating">ARSHEN</h1>
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 glow-text gold-text tracking-wider">ARSHEN</h1>
                 <div class="relative inline-block">
                     <p class="text-xl md:text-2xl mb-8 max-w-2xl relative z-10">Leading the Future of Electronics with Innovation and Excellence</p>
                     <div class="absolute -bottom-1 left-0 w-full h-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent opacity-70"></div>
@@ -369,24 +424,24 @@
         </div>
         
         <!-- Mobile Menu -->
-        <div class="hidden md:hidden bg-gray-900 border-t border-gray-800" id="mobileMenu">
+        <div class="hidden absolute top-full left-0 w-full dark-blue-bg border-t border-gray-800/50 backdrop-blur-md" id="mobileMenu">
             <div class="container mx-auto px-6 py-4 flex flex-col space-y-4">
-                <a href="#about" class="nav-link text-white hover:text-gold-500 transition">About</a>
-                <a href="#business" class="nav-link text-white hover:text-gold-500 transition">Business</a>
-                <a href="#achievements" class="nav-link text-white hover:text-gold-500 transition">Achievements</a>
-                <a href="#contact" class="nav-link text-white hover:text-gold-500 transition">Contact</a>
+                <a href="#about" class="nav-link text-white hover:text-gold-500 transition py-2">About</a>
+                <a href="#business" class="nav-link text-white hover:text-gold-500 transition py-2">Business</a>
+                <a href="#achievements" class="nav-link text-white hover:text-gold-500 transition py-2">Achievements</a>
+                <a href="#contact" class="nav-link text-white hover:text-gold-500 transition py-2">Contact</a>
             </div>
         </div>
     </nav>
 
     <!-- About Section -->
-    <section id="about" class="py-20">
+    <section id="about" class="py-20 particle-bg">
         <div class="container mx-auto px-6">
             <div class="flex flex-col md:flex-row items-center">
                 <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right">
                     <div class="relative">
-                        <div class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 gold-border mx-auto floating">
-                            <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1064&q=80" alt="Arshen" class="w-full h-full object-cover">
+                        <div class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 gold-border mx-auto neon-border">
+                            <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Arshen" class="w-full h-full object-cover">
                         </div>
                         <div class="absolute -bottom-5 -right-5 bg-white dark-blue-bg p-4 rounded-lg shadow-xl border gold-border">
                             <h3 class="font-bold gold-text">10+ Years</h3>
@@ -396,7 +451,7 @@
                 </div>
                 <div class="md:w-1/2 md:pl-16" data-aos="fade-left">
                     <h2 class="text-3xl md:text-4xl font-bold mb-6 gold-text">About Me</h2>
-                    <p class="text-lg mb-6">I am a visionary entrepreneur revolutionizing the electronics industry with innovative solutions and cutting-edge technology. My passion for electronics and business has led me to establish multiple successful subsidiaries serving thousands of satisfied customers worldwide.</p>
+                    <p class="text-lg mb-6">I am a young entrepreneur revolutionizing the electronics industry with innovative solutions and cutting-edge technology. My passion for electronics and business has led me to establish multiple successful subsidiaries serving thousands of satisfied customers worldwide.</p>
                     <div class="flex flex-wrap gap-4 mb-8">
                         <div class="flex items-center">
                             <i data-feather="check-circle" class="gold-text mr-2"></i>
@@ -410,10 +465,6 @@
                             <i data-feather="check-circle" class="gold-text mr-2"></i>
                             <span>Customer Focus</span>
                         </div>
-                        <div class="flex items-center">
-                            <i data-feather="check-circle" class="gold-text mr-2"></i>
-                            <span>Global Perspective</span>
-                        </div>
                     </div>
                     <a href="#business" class="btn-gold px-6 py-2 rounded-full inline-flex items-center">
                         My Businesses <i data-feather="arrow-right" class="ml-2"></i>
@@ -424,7 +475,7 @@
     </section>
 
     <!-- Business Section -->
-    <section id="business" class="py-20 bg-gradient-to-b from-gray-900 to-dark-blue-bg">
+    <section id="business" class="py-20 bg-gradient-to-b from-gray-900 to-dark-blue-bg particle-bg">
         <div class="container mx-auto px-6">
             <div class="text-center mb-16" data-aos="fade-up">
                 <h2 class="text-3xl md:text-4xl font-bold mb-4 gold-text">My Business Empire</h2>
@@ -475,7 +526,7 @@
     </section>
 
     <!-- Achievements Section -->
-    <section id="achievements" class="py-20">
+    <section id="achievements" class="py-20 particle-bg">
         <div class="container mx-auto px-6">
             <div class="text-center mb-16" data-aos="fade-up">
                 <h2 class="text-3xl md:text-4xl font-bold mb-4 gold-text">Milestones & Achievements</h2>
@@ -483,19 +534,19 @@
             </div>
             
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="text-center p-8 rounded-xl service-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="text-center p-8 rounded-xl bg-gray-800/50 backdrop-blur-sm" data-aos="fade-up" data-aos-delay="100">
                     <div class="text-5xl font-bold gold-text mb-4">50+</div>
                     <h3 class="text-xl font-bold mb-2">Subsidiaries</h3>
                     <p>Operating globally with diverse product lines</p>
                 </div>
                 
-                <div class="text-center p-8 rounded-xl service-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="text-center p-8 rounded-xl bg-gray-800/50 backdrop-blur-sm" data-aos="fade-up" data-aos-delay="200">
                     <div class="text-5xl font-bold gold-text mb-4">250K+</div>
                     <h3 class="text-xl font-bold mb-2">Customers</h3>
                     <p>Satisfied clients worldwide</p>
                 </div>
                 
-                <div class="text-center p-8 rounded-xl service-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="text-center p-8 rounded-xl bg-gray-800/50 backdrop-blur-sm" data-aos="fade-up" data-aos-delay="300">
                     <div class="text-5xl font-bold gold-text mb-4">15+</div>
                     <h3 class="text-xl font-bold mb-2">Industry Awards</h3>
                     <p>For innovation and excellence</p>
@@ -504,10 +555,10 @@
             
             <div class="mt-16" data-aos="fade-up">
                 <div class="bg-gradient-to-r from-dark-blue-bg via-gray-900 to-dark-blue-bg rounded-xl p-1">
-                    <div class="bg-gray-900 rounded-lg p-8 service-card">
+                    <div class="bg-gray-900/80 backdrop-blur-sm rounded-lg p-8">
                         <div class="flex flex-col md:flex-row items-center">
                             <div class="md:w-1/3 mb-6 md:mb-0 flex justify-center">
-                                <img src="https://images.unsplash.com/photo-1579389083078-4e7018379f7e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1064&q=80" alt="Award" class="w-32 h-32 object-contain rounded-lg">
+                                <img src="https://images.unsplash.com/photo-1579389083078-4e7018379f7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=320&q=80" alt="Award" class="w-32 h-32 object-contain">
                             </div>
                             <div class="md:w-2/3 md:pl-8">
                                 <h3 class="text-2xl font-bold mb-4 gold-text">Global Electronics Innovator of the Year 2023</h3>
@@ -526,7 +577,7 @@
     </section>
 
     <!-- Testimonials -->
-    <section class="py-20 bg-gradient-to-b from-dark-blue-bg to-gray-900">
+    <section class="py-20 bg-gradient-to-b from-dark-blue-bg to-gray-900 particle-bg">
         <div class="container mx-auto px-6">
             <div class="text-center mb-16" data-aos="fade-up">
                 <h2 class="text-3xl md:text-4xl font-bold mb-4 gold-text">Client Testimonials</h2>
@@ -534,10 +585,10 @@
             </div>
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div class="service-card rounded-xl p-8" data-aos="fade-up" data-aos-delay="100">
+                <div class="bg-gray-800/50 backdrop-blur-sm rounded-xl p-8" data-aos="fade-up" data-aos-delay="100">
                     <div class="flex items-center mb-6">
-                        <div class="w-16 h-16 rounded-full overflow-hidden mr-4">
-                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1287&q=80" alt="Client" class="w-full h-full object-cover">
+                        <div class="w-16 h-16 rounded-full overflow-hidden mr-4 border-2 gold-border">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Client" class="w-full h-full object-cover">
                         </div>
                         <div>
                             <h4 class="font-bold">Sarah Johnson</h4>
@@ -554,10 +605,10 @@
                     </div>
                 </div>
                 
-                <div class="service-card rounded-xl p-8" data-aos="fade-up" data-aos-delay="200">
+                <div class="bg-gray-800/50 backdrop-blur-sm rounded-xl p-8" data-aos="fade-up" data-aos-delay="200">
                     <div class="flex items-center mb-6">
-                        <div class="w-16 h-16 rounded-full overflow-hidden mr-4">
-                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Client" class="w-full h-full object-cover">
+                        <div class="w-16 h-16 rounded-full overflow-hidden mr-4 border-2 gold-border">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Client" class="w-full h-full object-cover">
                         </div>
                         <div>
                             <h4 class="font-bold">Michael Chen</h4>
@@ -578,7 +629,7 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-20">
+    <section id="contact" class="py-20 particle-bg">
         <div class="container mx-auto px-6">
             <div class="flex flex-col md:flex-row">
                 <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right">
@@ -634,7 +685,7 @@
                 </div>
                 
                 <div class="md:w-1/2 md:pl-16" data-aos="fade-left">
-                    <form class="service-card rounded-xl p-8">
+                    <form class="bg-gray-800/50 backdrop-blur-sm rounded-xl p-8">
                         <h3 class="text-2xl font-bold mb-6 gold-text">Send a Message</h3>
                         
                         <div class="mb-6">
@@ -687,4 +738,181 @@
                         <a href="#achievements" class="hover:gold-text transition">Achievements</a>
                         <a href="#contact" class="hover:gold-text transition">Contact</a>
                     </div>
-                    <p class="text-sm">© 2023 Arshen. All rights reserved.</p
+                    <p class="text-sm">© 2023 Arshen. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="#" class="whatsapp-float" id="whatsappButton">
+        <i data-feather="message-circle"></i>
+    </a>
+
+    <!-- WhatsApp Popup Form -->
+    <div class="whatsapp-modal" id="whatsappModal">
+        <div class="modal-header">
+            <h3>Contact via WhatsApp</h3>
+            <button class="close-modal" id="closeModal">&times;</button>
+        </div>
+        <form class="whatsapp-form" id="whatsappForm">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <input type="tel" placeholder="Your WhatsApp Number" required>
+            <textarea placeholder="Your Message" rows="3" required></textarea>
+            <button type="submit" class="send-whatsapp">Send via WhatsApp</button>
+        </form>
+    </div>
+
+    <script>
+        // Initialize animations and effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Simulate loading progress
+            let progress = 0;
+            const loadingBar = document.getElementById('loadingBar');
+            const loadingInterval = setInterval(() => {
+                progress += 5;
+                loadingBar.style.width = progress + '%';
+                if (progress >= 100) {
+                    clearInterval(loadingInterval);
+                    setTimeout(() => {
+                        loadingBar.style.opacity = '0';
+                    }, 300);
+                }
+            }, 100);
+            
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 100
+            });
+            
+            feather.replace();
+            
+            // Vanta.js background with enhanced effects
+            VANTA.GLOBE({
+                el: "#vanta-bg",
+                mouseControls: true,
+                touchControls: true,
+                gyroControls: false,
+                minHeight: 200.00,
+                minWidth: 200.00,
+                scale: 1.00,
+                scaleMobile: 1.00,
+                color: 0xD4AF37,
+                color2: 0x0a0e23,
+                backgroundColor: 0x0a0e23,
+                size: 1.20,
+                rings: 2,
+                points: 15,
+                maxDistance: 25,
+                spacing: 15,
+                showDots: false
+            });
+            
+            // Digital Clock and Date
+            function updateDateTime() {
+                const now = new Date();
+                const hours = now.getHours().toString().padStart(2, '0');
+                const minutes = now.getMinutes().toString().padStart(2, '0');
+                const seconds = now.getSeconds().toString().padStart(2, '0');
+                document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
+                
+                const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+                const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+                const dayName = days[now.getDay()];
+                const monthName = months[now.getMonth()];
+                const date = now.getDate();
+                const year = now.getFullYear();
+                document.getElementById('date').textContent = `${dayName}, ${monthName} ${date}, ${year}`;
+            }
+            setInterval(updateDateTime, 1000);
+            updateDateTime();
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    if (this.getAttribute('href') !== '#') {
+                        e.preventDefault();
+                        const target = document.querySelector(this.getAttribute('href'));
+                        if (target) {
+                            target.scrollIntoView({
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+            
+            // Mobile menu toggle
+            const mobileMenuButton = document.getElementById('mobileMenuButton');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                feather.replace();
+            });
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!mobileMenu.contains(e.target) && e.target !== mobileMenuButton) {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+            
+            // WhatsApp popup functionality
+            const whatsappButton = document.getElementById('whatsappButton');
+            const whatsappModal = document.getElementById('whatsappModal');
+            const closeModal = document.getElementById('closeModal');
+            const whatsappForm = document.getElementById('whatsappForm');
+            
+            whatsappButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                whatsappModal.classList.toggle('active');
+            });
+            
+            closeModal.addEventListener('click', () => {
+                whatsappModal.classList.remove('active');
+            });
+            
+            // Close modal when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!whatsappModal.contains(e.target) && e.target !== whatsappButton) {
+                    whatsappModal.classList.remove('active');
+                }
+            });
+            
+            // WhatsApp form submission
+            whatsappForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = whatsappForm.querySelector('input[type="text"]').value;
+                const email = whatsappForm.querySelector('input[type="email"]').value;
+                const phone = whatsappForm.querySelector('input[type="tel"]').value;
+                const message = whatsappForm.querySelector('textarea').value;
+                
+                const whatsappMessage = `Hello! I'm ${name}. ${message}. My email is ${email} and phone number is ${phone}.`;
+                const encodedMessage = encodeURIComponent(whatsappMessage);
+                
+                // Replace with your actual WhatsApp number (with country code but without + or 0)
+                const whatsappNumber = "15551234567";
+                
+                window.open(`https://wa.me/${whatsappNumber}?text=${encodedMessage}`, '_blank');
+                
+                // Reset form and close modal
+                whatsappForm.reset();
+                whatsappModal.classList.remove('active');
+            });
+            
+            // Parallax effect on scroll
+            let vantaBg = document.getElementById('vanta-bg');
+            window.addEventListener('scroll', () => {
+                if (vantaBg) {
+                    let scrolled = window.pageYOffset;
+                    let rate = scrolled * -0.5;
+                    vantaBg.style.transform = `translate3d(0px, ${rate}px, 0px)`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
